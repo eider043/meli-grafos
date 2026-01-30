@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Arquitectura - Análisis de Grafos">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="data" value="Dataset SNAP&#10;web-Stanford.txt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="loader" value="Carga de Grafo&#10;(graph_loader.py)&#10;- DiGraph&#10;- Corte MAX_EDGES&#10;- WCC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="240" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="metrics" value="Cálculo de Métricas&#10;(metrics.py)&#10;- PageRank&#10;- in/out degree&#10;- betweenness" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="120" width="260" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ranking" value="Ranking Top-20&#10;- Autoridad (PageRank)&#10;- Evaluación" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="860" y="120" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subgraph" value="Subgrafo Explicativo&#10;- Top-N&#10;- Vecinos 1-hop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="560" y="280" width="260" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="viz" value="Visualización&#10;(visualization.py)&#10;- PNG (estático)&#10;- HTML interactivo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="860" y="280" width="240" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="insights" value="Insights &amp; Recomendaciones&#10;(insights.py)&#10;- Interpretación&#10;- Objetivo + Acciones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="430" width="260" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="outputs" value="Entregables&#10;- CSV métricas&#10;- Top20&#10;- Subgrafo PNG/HTML&#10;- insights.txt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="860" y="450" width="260" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;" edge="1" parent="1" source="data" target="loader">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;" edge="1" parent="1" source="loader" target="metrics">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;" edge="1" parent="1" source="metrics" target="ranking">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;" edge="1" parent="1" source="metrics" target="subgraph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;" edge="1" parent="1" source="subgraph" target="viz">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;" edge="1" parent="1" source="subgraph" target="insights">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;" edge="1" parent="1" source="viz" target="outputs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;" edge="1" parent="1" source="insights" target="outputs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
